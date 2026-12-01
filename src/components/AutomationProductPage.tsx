@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolLogos from "./ToolLogos";
 
 export type ProductLang = "en" | "pt" | "fr" | "es";
 type Copy = {
@@ -11,6 +12,12 @@ type Copy = {
   faq?: { question: string; answer: string }[];
 };
 const LABELS: Record<ProductLang, string> = { en: "English", pt: "Português", fr: "Français", es: "Español" };
+const TOOL_LABELS: Record<ProductLang, string> = {
+  en: "Example tools",
+  pt: "Ferramentas de exemplo",
+  fr: "Exemples d'outils",
+  es: "Herramientas de ejemplo",
+};
 type AutomationSlug = "ai-lead-qualification" | "ai-invoice-automation";
 const DOC_FILES: Record<AutomationSlug, string[]> = {
   "ai-lead-qualification": ["lead-security-overview.pdf", "lead-data-handling.pdf", "lead-ai-human-oversight.pdf"],
@@ -43,16 +50,10 @@ export default function AutomationProductPage({ lang, productSlug, copy }: {
           <p className="eyebrow">{copy.eyebrow}</p>
           <h1 className="h1" style={{ fontSize: "clamp(34px, 5vw, 54px)", maxWidth: 820 }}>{copy.title}</h1>
           <p className="lede" style={{ fontSize: 19, maxWidth: 760 }}>{copy.tagline}</p>
-          {productSlug === "ai-lead-qualification" && (
-            <div className="integration-strip" aria-label="Example supported tools">
-              <span className="integration-label">Works with tools like</span>
-              <span className="integration-pill integration-text brand-hubspot"><b>H</b>HubSpot</span>
-              <span className="integration-pill integration-text brand-slack"><b>S</b>Slack</span>
-              <span className="integration-pill integration-text brand-make"><b>M</b>Make</span>
-              <span className="integration-pill integration-text brand-gemini"><b>G</b>Google Gemini</span>
-              <span className="integration-note">Examples from the reference implementation. Client workflows are configured around supported business tools.</span>
-            </div>
-          )}
+          <ToolLogos
+            product={productSlug === "ai-lead-qualification" ? "lead" : "invoice"}
+            label={TOOL_LABELS[lang]}
+          />
           <section id="demo" style={{ marginTop: 44 }}>
             {productSlug === "ai-lead-qualification" ? (
               <div className="product-media glass demo-video-card" style={{ minHeight: 0, padding: 20 }}>

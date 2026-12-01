@@ -1,0 +1,49 @@
+.introCopy {
+  color: #101827 !important;
+  font-size: clamp(17px, 1.7vw, 19px) !important;
+  font-weight: 800 !important;
+  line-height: 1.55 !important;
+  max-width: 64ch !important;
+}
+
+.productFrame {
+  background: #112d4f !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #3c5d82 !important;
+  box-shadow: 0 20px 46px rgba(2, 6, 16, 0.24);
+}
+
+.productFrame :global(.product-title) {
+  color: #f8fbff;
+}
+
+.productFrame :global(.product-desc),
+.productFrame :global(.product-benefits li) {
+  color: #dce8f7;
+}
+
+.productFrame :global(.product-media) {
+  background: #0c2340;
+  border-color: #3c5d82;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.productFrame :global(.lead-outcome) {
+  background: #18395f;
+  border-color: #45688f;
+}
+
+.productFrame :global(.lead-outcome strong) {
+  color: #f8fbff;
+}
+
+.productFrame :global(.lead-outcome p) {
+  color: #d6e3f3;
+}
+
+.productFrame :global(.product-language-links > span) {
+  color: #b9cce2;
+}

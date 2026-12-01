@@ -1,5 +1,8 @@
 "use client";
 
+import ToolLogos from "./ToolLogos";
+import styles from "./AIAutomation.module.css";
+
 function LeadDemo() {
   return (
     <div className="product-media lead-outcomes" style={{ padding: 28 }}>
@@ -45,10 +48,10 @@ export default function AIAutomation() {
         <div className="section-head reveal">
           <p className="eyebrow">AI Automation with Make</p>
           <h2 className="h2">Automate repetitive work <em>without losing control</em></h2>
-          <p className="lede">Two focused Make-powered automation systems for sales and finance teams. They handle repetitive processing while important customer and payment decisions stay with your team.</p>
+          <p className={`lede ${styles.introCopy}`}>Two focused Make-powered automation systems for sales and finance teams. They handle repetitive processing while important customer and payment decisions stay with your team.</p>
         </div>
 
-        <div className="product-block product-frame glass reveal">
+        <div className={`product-block product-frame glass reveal ${styles.productFrame}`}>
           <div>
             <span className="product-tag live">Flagship solution</span>
             <h3 className="product-title">AI Lead Qualification</h3>
@@ -61,6 +64,7 @@ export default function AIAutomation() {
               <li><span className="check-dot" aria-hidden="true">&#10003;</span>Less manual triage before sales follow-up</li>
               <li><span className="check-dot" aria-hidden="true">&#10003;</span>CRM notes and follow-up actions kept traceable</li>
             </ul>
+            <ToolLogos product="lead" label="Example tools" />
             <div className="product-actions">
               <a href="/ai-lead-qualification/en#demo" className="btn btn-primary">Watch Demo</a>
               <a href="/free-pilot" className="btn btn-ghost">Book a Free Pilot</a>
@@ -76,7 +80,7 @@ export default function AIAutomation() {
           <LeadDemo />
         </div>
 
-        <div className="product-block product-frame glass is-reversed reveal">
+        <div className={`product-block product-frame glass is-reversed reveal ${styles.productFrame}`}>
           <div>
             <span className="product-tag early">Early access</span>
             <h3 className="product-title">Invoice &amp; Accounts Payable Automation</h3>
@@ -91,6 +95,7 @@ export default function AIAutomation() {
               <li><span className="check-dot" aria-hidden="true">&#10003;</span>Duplicate and mismatch detection before approval</li>
               <li><span className="check-dot" aria-hidden="true">&#10003;</span>A clear audit trail for every invoice</li>
             </ul>
+            <ToolLogos product="invoice" label="Example tools" />
             <div className="product-actions">
               <a href="/ai-invoice-automation/en#demo" className="btn btn-primary">Watch Demo</a>
               <a href="/ai-invoice-automation/en" className="btn btn-ghost">Get Started</a>
